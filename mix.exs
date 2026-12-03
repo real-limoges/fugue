@@ -23,7 +23,7 @@ defmodule Fugue.MixProject do
   # Dialyzer checks the @spec annotations; the compiler's type checker does
   # not. The PLT (the table of library types) takes minutes to build cold, so
   # it lives in priv/plts/, which is gitignored locally and cached in CI.
-  # `:mix` is added because lib/mix/tasks/ calls into it, `:ex_unit` because
+  # `:mix` is added because dev/mix/tasks/ calls into it, `:ex_unit` because
   # precommit runs in the test env, which compiles test/support/.
   defp dialyzer do
     [
@@ -42,7 +42,7 @@ defmodule Fugue.MixProject do
   def application do
     [
       mod: {Fugue.Application, []},
-      extra_applications: [:logger, :runtime_tools]
+      extra_applications: [:logger]
     ]
   end
 
@@ -52,9 +52,11 @@ defmodule Fugue.MixProject do
     ]
   end
 
-  # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(_), do: ["lib"]
+  # Specifies which paths to compile per environment. dev/ holds the Mix
+  # tasks: a release has no :mix, so they could never run there.
+  defp elixirc_paths(:test), do: ["lib", "dev", "test/support"]
+  defp elixirc_paths(:dev), do: ["lib", "dev"]
+  defp elixirc_paths(:prod), do: ["lib"]
 
   # Specifies your project dependencies.
   #
@@ -79,7 +81,6 @@ defmodule Fugue.MixProject do
       {:telemetry_poller, "~> 1.0"},
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:stream_data, "~> 1.0", only: :test},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

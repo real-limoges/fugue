@@ -2,12 +2,13 @@ defmodule Fugue.Menagerie.MelbourneWeather do
   @moduledoc """
   Compile-time bundled Melbourne Airport (GHCN-D station `ASN00086282`)
   daily weather, sourced from NCEI (temps + precip) and Open-Meteo ERA5
-  (wind). The CSV at `priv/static/menagerie/melbourne_weather.csv` is
-  checked in; `@external_resource` makes this module recompile when it
+  (wind). The CSV at `data/menagerie/melbourne_weather.csv` is checked
+  in and read only at compile time, so it stays out of `priv/` and the
+  release; `@external_resource` makes this module recompile when it
   changes.
   """
 
-  @csv_path "priv/static/menagerie/melbourne_weather.csv"
+  @csv_path "data/menagerie/melbourne_weather.csv"
   @external_resource @csv_path
 
   @rows @csv_path

@@ -42,11 +42,12 @@ The toolchain is pinned in `.tool-versions`, the `Dockerfile` and `.github/workf
 lib/fugue/          Domain code with no web dependency: fuzzy and mood math,
                     color science, menagerie and lab math, the /amigos data
 lib/fugue_web/      Router, controllers, components, and one LiveView per page
-lib/mix/tasks/      fugue.color.gen, which turns Timbre's data into lib/fugue/color/wcs.ex
+dev/mix/tasks/      Dev-only Mix tasks (fugue.color.gen, fugue.perf); not compiled in prod
 assets/js/          app.js, LiveView hooks, shared canvas helpers
 assets/test/        vitest tests for the pure JS helpers
 assets/vendor/      Upstream drops (petri, glissando, chirplet); fix them upstream
-priv/static/        Bundled datasets and static files
+data/               CSV datasets, read at compile time and not shipped in the release
+priv/static/        Static files served to the browser
 ```
 
 ## Color data
