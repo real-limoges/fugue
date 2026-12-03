@@ -2,13 +2,25 @@ defmodule FugueWeb.Router do
   @moduledoc false
   use FugueWeb, :router
 
+  # No inline or third-party script runs. The exceptions are for what the site
+  # actually loads:
+  #   - 'wasm-unsafe-eval' lets the petri and glissando WebAssembly compile.
+  #   - Inline styles stay allowed: LiveView patches `style` attributes, and
+  #     the charts set them.
+  #   - Google Fonts serves /amigos its stylesheet and fonts.
+  # connect-src 'self' covers the LiveView websocket on the same host.
+  # The policy is one literal string because Sobelow reads only a literal.
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
     plug :put_root_layout, html: {FugueWeb.Layouts, :root}
     plug :protect_from_forgery
-    plug :put_secure_browser_headers
+
+    plug :put_secure_browser_headers, %{
+      "content-security-policy" =>
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    }
   end
 
   scope "/", FugueWeb do

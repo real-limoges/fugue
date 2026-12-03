@@ -5,15 +5,8 @@
     <%!-- Mobile browser bar color. The theme script below picks the value
     for the resolved theme, and ThemeToggle updates it on every flip. --%>
     <meta name="theme-color" content="#140d20" data-dark="#140d20" data-light="#f2e9d8" />
-    <script>
-      (() => {
-        const stored = localStorage.getItem("fugue-theme");
-        const theme =
-          stored ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-        const bar = document.querySelector('meta[name="theme-color"]');
-        bar.setAttribute("content", bar.dataset[theme]);
-      })();
+    <%!-- Blocking on purpose: it sets the theme before first paint. --%>
+    <script phx-track-static src={~p"/assets/js/theme_init.js"}>
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />

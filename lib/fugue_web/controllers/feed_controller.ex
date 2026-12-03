@@ -4,6 +4,8 @@ defmodule FugueWeb.FeedController do
 
   alias FugueWeb.Updates.Entry
 
+  # The response is XML, not HTML, and every text field goes through escape/1.
+  # sobelow_skip ["XSS.SendResp"]
   @spec rss(Plug.Conn.t(), map()) :: Plug.Conn.t()
   def rss(conn, _params) do
     xml = render_rss(FugueWeb.Updates.entries(), FugueWeb.Endpoint.url())
