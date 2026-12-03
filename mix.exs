@@ -83,7 +83,9 @@ defmodule Fugue.MixProject do
       {:bandit, "~> 1.5"},
       {:stream_data, "~> 1.0", only: :test},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.19.0", only: [:dev, :test], runtime: false}
     ]
   end
 
@@ -149,7 +151,9 @@ defmodule Fugue.MixProject do
         "assets.test",
         "test --warnings-as-errors --cover"
       ],
-      # Known advisories and retired releases in the locked Hex packages and the
+      # Known advisories and retired releases in the locked Hex packages
+      # (hex.audit for retired releases, deps.audit for security advisories),
+      # Sobelow's Phoenix security scan (settings in .sobelow-conf), and the
       # shipped npm packages. Kept out of precommit on purpose: deploy.yml runs
       # precommit on push, and a new advisory in an unrelated package should not
       # block shipping a fix. CI's audit job runs this on PRs and weekly; the
@@ -157,6 +161,8 @@ defmodule Fugue.MixProject do
       # `npm --prefix assets update <pkg>`.
       audit: [
         "hex.audit",
+        "deps.audit",
+        "sobelow --config",
         "cmd npm --prefix assets audit --omit=dev --audit-level=moderate"
       ]
     ]
