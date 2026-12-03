@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - 'priv/static/menagerie/melbourne_weather.csv'
+      - 'data/menagerie/melbourne_weather.csv'
   pull_request:
   # Weekly, so a quiet stretch with no pushes still surfaces a broken
   # dependency, a stale action or a new advisory.

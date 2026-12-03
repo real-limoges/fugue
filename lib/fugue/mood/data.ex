@@ -2,7 +2,7 @@ defmodule Fugue.Mood.Data do
   @moduledoc """
   Compile-time bundled mood dataset, following
   `Fugue.Menagerie.MelbourneWeather`'s exact pattern. The CSV at
-  `priv/static/mood/mood_entries.csv` is a point-in-time export from the
+  `data/mood/mood_entries.csv` is a point-in-time export from the
   production Ish SQLite database (`mood_entries` table), pulled via the
   local docker-compose `ish` container's data volume on 2026-08-03,
   spanning 2022-04-01..2026-03-30 (1054 rows). `@external_resource` makes
@@ -15,7 +15,7 @@ defmodule Fugue.Mood.Data do
 
   alias Fugue.Mood.Entry
 
-  @csv_path "priv/static/mood/mood_entries.csv"
+  @csv_path "data/mood/mood_entries.csv"
   @external_resource @csv_path
 
   @entries @csv_path

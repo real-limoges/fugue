@@ -9,7 +9,6 @@ defmodule Fugue.Application do
   def start(_type, _args) do
     children = [
       FugueWeb.Telemetry,
-      {DNSCluster, query: Application.get_env(:fugue, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Fugue.PubSub},
       FugueWeb.Endpoint
     ]
