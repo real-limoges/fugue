@@ -1,0 +1,67 @@
+<div id="willies" class="willies-page">
+  <header class="sign">
+    <.link patch={~p"/lab/willies"} class="sign-name">One-Armed Willie's</.link>
+    <p class="sign-tagline">Slots · Odds · Regret</p>
+  </header>
+
+  <div class="floor">
+    <p
+      :if={message = Phoenix.Flash.get(@flash, :error)}
+      id="willies-flash"
+      class="willies-flash"
+      role="alert"
+    >
+      {message}
+    </p>
+
+    <.controls run={@run} speed={@speed} peek?={@peek?} floor={@floor} night={@night} />
+
+    <section id="machines" class="machines" aria-label="Slot machines">
+      <.slot_machine
+        :for={machine <- 0..(length(@floor.rates) - 1)}
+        floor={@floor}
+        machine={machine}
+        peek?={@peek?}
+        focus={@focus}
+        spin?={Pace.spins?(@speed, @floor.round)}
+      />
+    </section>
+
+    <%= case @focus do %>
+      <% :floor -> %>
+        <section id="gamblers" class="gamblers" aria-label="Gamblers">
+          <.gambler_card
+            :for={seat <- @floor.seats}
+            seat={seat}
+            leader?={leader(@floor) == seat.gambler}
+          />
+        </section>
+      <% {:gambler, gambler} -> %>
+        <nav id="gambler-tabs" class="gambler-tabs" aria-label="Gamblers">
+          <.link patch={~p"/lab/willies"} id="back-to-floor" class="casino-chip">
+            &larr; The Floor
+          </.link>
+          <.link
+            :for={other <- Gamblers.all()}
+            patch={~p"/lab/willies/gambler/#{Gamblers.info(other).slug}"}
+            class={["casino-chip", "tone-#{other}", other == gambler && "is-on"]}
+            aria-current={if(other == gambler, do: "page")}
+          >
+            {Gamblers.info(other).face} {Gamblers.info(other).name}
+          </.link>
+        </nav>
+        <section id="gambler-view" class="gambler-view">
+          <.gambler_card
+            seat={Floor.seat(@floor, gambler)}
+            leader?={leader(@floor) == gambler}
+            link?={false}
+          />
+          <.thinking seat={Floor.seat(@floor, gambler)} floor={@floor} peek?={@peek?} />
+        </section>
+    <% end %>
+
+    <.regret_chart history={@history} floor={@floor} odds_changes={@odds_changes} focus={@focus} />
+  </div>
+
+  <.source_link repos={[{"fugue", "lib/fugue/willies"}]} />
+</div>

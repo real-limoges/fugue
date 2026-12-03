@@ -16,6 +16,14 @@ defmodule FugueWeb.LayoutsTest do
       assert nav_link(html, "/menagerie") =~ ~s(aria-current="page")
       refute nav_link(html, "/mood") =~ "aria-current"
       refute nav_link(html, "/color") =~ "aria-current"
+      refute nav_link(html, "/lab") =~ "aria-current"
+    end
+
+    test "marks Lab on a lab experiment", %{conn: conn} do
+      html = conn |> get(~p"/lab/willies") |> html_response(200)
+
+      assert nav_link(html, "/lab") =~ ~s(aria-current="page")
+      refute nav_link(html, "/menagerie") =~ "aria-current"
     end
 
     test "marks nothing on a page outside the nav", %{conn: conn} do
@@ -68,12 +76,16 @@ defmodule FugueWeb.LayoutsTest do
   end
 
   describe "web fonts" do
-    test "only /amigos loads Google Fonts", %{conn: conn} do
+    test "only /amigos and /lab/willies load Google Fonts", %{conn: conn} do
       amigos = conn |> get(~p"/amigos") |> html_response(200)
+      willies = conn |> get(~p"/lab/willies") |> html_response(200)
+      lab = conn |> get(~p"/lab") |> html_response(200)
       mood = conn |> get(~p"/mood") |> html_response(200)
       home = conn |> get(~p"/") |> html_response(200)
 
       assert amigos =~ "fonts.googleapis.com/css2?family=Archivo"
+      assert willies =~ "fonts.googleapis.com/css2?family=Bungee"
+      refute lab =~ "fonts.googleapis.com"
       refute mood =~ "fonts.googleapis.com"
       refute home =~ "fonts.googleapis.com"
     end

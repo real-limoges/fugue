@@ -1,0 +1,36 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    willies,
+    width = 11cm,
+    height = 6cm,
+    xlabel = {Payout rate $p$},
+    ylabel = {Density},
+    xmin = 0, xmax = 1,
+    ymin = 0, ymax = 10,
+    width = 9cm,
+    legend pos = outer north east,
+    cycle list = {
+      {bayesian!30, solid},
+      {bayesian!55, solid},
+      {bayesian!80, solid},
+      {bayesian, solid, line width=1.4pt},
+    },
+  ]
+    \addplot table[x=rate, y=n0w0] {\datadir/posterior.csv};
+    \addlegendentry{0 pulls: $\mathrm{Beta}(1, 1)$}
+    \addplot table[x=rate, y=n5w2] {\datadir/posterior.csv};
+    \addlegendentry{5 pulls, 2 wins: $\mathrm{Beta}(3, 4)$}
+    \addplot table[x=rate, y=n20w9] {\datadir/posterior.csv};
+    \addlegendentry{20 pulls, 9 wins: $\mathrm{Beta}(10, 12)$}
+    \addplot table[x=rate, y=n100w51] {\datadir/posterior.csv};
+    \addlegendentry{100 pulls, 51 wins: $\mathrm{Beta}(52, 50)$}
+    \draw[gray, dashed, line width=0.8pt]
+      (axis cs:0.55, 0) -- (axis cs:0.55, 9)
+      node[anchor=south west, font=\small, gray!60!black] {True rate, 0.55};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

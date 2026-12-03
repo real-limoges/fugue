@@ -1,0 +1,26 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    willies,
+    width = 11cm,
+    height = 6cm,
+    xmode = log,
+    log basis x = 10,
+    log ticks with fixed point,
+    xlabel = {Pulls of the machine, $N_i$},
+    ylabel = {Bonus $\sqrt{2 \ln n / N_i}$},
+    xmin = 1, xmax = 1000,
+    ymin = 0,
+    unbounded coords = jump,
+    legend pos = north east,
+  ]
+    \addplot[optimist!60, dashed] table[x=pulls, y=n100] {\datadir/bonus.csv};
+    \addlegendentry{$n = 100$ pulls in all}
+    \addplot[optimist, solid] table[x=pulls, y=n1000] {\datadir/bonus.csv};
+    \addlegendentry{$n = 1000$ pulls in all}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

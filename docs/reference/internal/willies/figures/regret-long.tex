@@ -1,0 +1,21 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    willies,
+    xmode = log,
+    ymode = log,
+    log ticks with fixed point,
+    xlabel = {Round},
+    ylabel = {Mean regret (\$)},
+    xmin = 10, xmax = 10000,
+    ymin = 1, ymax = 2000,
+    unbounded coords = discard,
+    legend pos = north west,
+  ]
+    \allregretlines{regret-long}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

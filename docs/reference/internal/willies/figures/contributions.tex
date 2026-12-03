@@ -1,0 +1,32 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    willies,
+    height = 6cm,
+    xbar stacked,
+    bar width = 14pt,
+    xmin = 0,
+    xlabel = {Mean regret after 1,000 rounds (\$), by the machine that cost it},
+    ytick = {0, 1, 2, 3, 4},
+    yticklabels = {The Greedy One, The Optimist, The Bayesian, The Pure A/B Tester, The Goldfish},
+    y dir = reverse,
+    ymajorgrids = false,
+    enlarge y limits = 0.15,
+    every axis plot/.append style = {draw=white, line width=0.4pt},
+    legend style = {at={(0.5, -0.28)}, anchor=north, legend columns=-1},
+    reverse legend = false,
+  ]
+    \addplot[fill=gray!70] table[x=regret0, y expr=\coordindex] {\datadir/pulls.csv};
+    \addlegendentry{Lucky Sevens}
+    \addplot[fill=greedy!80] table[x=regret1, y expr=\coordindex] {\datadir/pulls.csv};
+    \addlegendentry{Cherry Bomb}
+    \addplot[fill=bayesian!60] table[x=regret3, y expr=\coordindex] {\datadir/pulls.csv};
+    \addlegendentry{Diamond Mine}
+    \addplot[fill=optimist!70] table[x=regret4, y expr=\coordindex] {\datadir/pulls.csv};
+    \addlegendentry{Lemon Drop}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

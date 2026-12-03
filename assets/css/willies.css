@@ -1,0 +1,649 @@
+/* /lab/willies is a neon casino floor: gold and pink on a purple night, the
+   same in both site themes (like /amigos). Overriding daisyUI's color
+   variables on the page's root restyles every utility inside it, and every
+   rule below is scoped under `.willies-page` so its generic class names
+   (.floor, .chart, .axis, .legend) never reach another page. Keyframes carry
+   a `willies-` prefix for the same reason. */
+
+.willies-page {
+  --color-base-100: oklch(18% 0.05 310);
+  --color-base-200: oklch(15% 0.045 310);
+  --color-base-300: oklch(12% 0.04 310);
+  --color-base-content: oklch(95% 0.02 85);
+  --color-primary: oklch(84% 0.16 85);
+  --color-primary-content: oklch(20% 0.05 310);
+  --color-secondary: oklch(68% 0.24 350);
+  --color-secondary-content: oklch(98% 0.01 350);
+  --color-accent: oklch(86% 0.14 200);
+  --color-accent-content: oklch(20% 0.05 310);
+  --color-neutral: oklch(28% 0.05 310);
+  --color-neutral-content: oklch(95% 0.02 85);
+  --color-error: oklch(66% 0.22 20);
+  --color-error-content: oklch(98% 0.01 20);
+
+  --night: #140a1f;
+  --panel: #21102f;
+  --panel-edge: #3b2152;
+  --felt: #0d3b2c;
+  --felt-edge: #1d6b4f;
+  --ink: #f7efdf;
+  --ink-dim: #c4b3d4;
+  --gold: #ffcf4a;
+  --pink: #ff4fa3;
+  --cyan: #3de8ff;
+  --lime: #a4ff5c;
+  --amber: #ffa94d;
+  --red: #ff5a5f;
+  --periwinkle: #9aa8ff;
+  /* Only this page uses these faces, so other pages never download them. */
+  --font-sign: "Monoton", "Bungee", sans-serif;
+  --font-display: "Bungee", "Impact", sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background:
+    radial-gradient(ellipse at top, rgb(255 79 163 / 0.14), transparent 55%),
+    radial-gradient(ellipse at bottom, rgb(61 232 255 / 0.08), transparent 60%),
+    var(--night);
+
+  /* Full-bleed night without widening the page: the shadow paints the
+     gutters, and the clip keeps it from spilling vertically. */
+  box-shadow: 0 0 0 100vmax var(--night);
+  clip-path: inset(0 -100vmax);
+}
+
+.willies-page .tone-greedy { --tone: var(--pink); }
+.willies-page .tone-optimist { --tone: var(--amber); }
+.willies-page .tone-bayesian { --tone: var(--cyan); }
+.willies-page .tone-ab_tester { --tone: var(--lime); }
+.willies-page .tone-goldfish { --tone: var(--periwinkle); }
+
+.willies-page .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.willies-page .section-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.willies-page .willies-flash {
+  padding: 0.75rem 1.25rem;
+  color: var(--ink);
+  background: rgb(255 90 95 / 0.18);
+  border: 2px solid var(--red);
+  border-radius: 0.75rem;
+}
+
+/* The sign */
+
+.willies-page .sign {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.willies-page .sign-name {
+  display: inline-block;
+  font-family: var(--font-sign);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+  color: #ffe3f1;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px var(--pink),
+    0 0 28px var(--pink),
+    0 0 56px var(--pink);
+  animation: willies-flicker 7s infinite;
+}
+
+.willies-page .sign-tagline {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  border: 3px dotted var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgb(255 207 74 / 0.45);
+  animation: willies-chase 1.2s steps(2) infinite;
+}
+
+@keyframes willies-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.55; }
+}
+
+@keyframes willies-chase {
+  0% { border-style: dotted; }
+  50% { border-style: dashed; }
+}
+
+/* Layout */
+
+.willies-page .floor {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* Controls */
+
+.willies-page .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  border-radius: 1.25rem;
+}
+
+.willies-page .controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.willies-page .night-line {
+  color: var(--ink-dim);
+}
+
+.willies-page .casino-btn,
+.willies-page .casino-chip {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.willies-page .casino-btn {
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  color: var(--night);
+  background: var(--gold);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 0 #b8861a;
+}
+
+.willies-page .casino-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #b8861a, 0 0 18px rgb(255 207 74 / 0.5);
+}
+
+.willies-page .casino-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b8861a;
+}
+
+.willies-page .casino-btn-go {
+  background: var(--lime);
+  box-shadow: 0 4px 0 #5c9c2a;
+}
+
+.willies-page .casino-btn-house {
+  color: var(--ink);
+  background: var(--red);
+  box-shadow: 0 4px 0 #a8292d;
+}
+
+.willies-page .casino-btn:disabled,
+.willies-page .casino-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.willies-page .last-call {
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 0.75rem;
+  text-shadow: 0 0 10px var(--red);
+  box-shadow: 0 0 14px rgb(255 90 95 / 0.45);
+  animation: willies-flicker 4s infinite;
+}
+
+.willies-page .casino-chip {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--tone, var(--panel-edge));
+  border-radius: 999px;
+}
+
+.willies-page .casino-chip:hover {
+  border-color: var(--tone, var(--gold));
+}
+
+.willies-page .casino-chip.is-on {
+  color: var(--night);
+  background: var(--tone, var(--gold));
+  border-color: var(--tone, var(--gold));
+}
+
+.willies-page .casino-link {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--tone, var(--gold));
+}
+
+.willies-page .casino-link:hover {
+  text-shadow: 0 0 10px var(--tone, var(--gold));
+}
+
+/* Slot machines */
+
+.willies-page .machines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+
+.willies-page .slot {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem 1.1rem;
+  background: linear-gradient(180deg, #4a1d5e, var(--panel));
+  border: 3px solid var(--panel-edge);
+  border-radius: 1.5rem 1.5rem 0.75rem 0.75rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.willies-page .slot-won {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px rgb(255 207 74 / 0.55);
+}
+
+.willies-page .slot-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+  text-align: center;
+}
+
+.willies-page .reels {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  background: #0b0612;
+  border: 2px solid #000;
+  border-radius: 0.6rem;
+}
+
+.willies-page .reel {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 3rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--red);
+  background: linear-gradient(180deg, #d9d2c3, #fffaf0 35%, #fffaf0 65%, #d9d2c3);
+  border-radius: 0.35rem;
+}
+
+.willies-page .reels-spin .reel {
+  animation: willies-reel-drop 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+.willies-page .reels-spin .reel:nth-child(2) { animation-delay: 60ms; }
+.willies-page .reels-spin .reel:nth-child(3) { animation-delay: 120ms; }
+
+.willies-page .slot-idle .reel {
+  opacity: 0.45;
+}
+
+@keyframes willies-reel-drop {
+  from { transform: translateY(-70%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.willies-page .slot-banner {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink-dim);
+}
+
+.willies-page .slot-won .slot-banner {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.willies-page .slot-idle .slot-banner {
+  opacity: 0.5;
+}
+
+.willies-page .slot-odds {
+  color: var(--ink-dim);
+}
+
+.willies-page .slot-pullers {
+  display: flex;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+}
+
+.willies-page .puller {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  border: 2px solid var(--tone);
+  border-radius: 999px;
+  box-shadow: 0 0 10px var(--tone);
+}
+
+.willies-page .is-dim {
+  opacity: 0.2;
+}
+
+/* Gamblers */
+
+.willies-page .gamblers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.willies-page .gambler {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--felt);
+  border: 2px solid var(--felt-edge);
+  border-top: 5px solid var(--tone);
+  border-radius: 1rem;
+}
+
+.willies-page .gambler-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.willies-page .gambler-face {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 8px var(--tone));
+}
+
+.willies-page .gambler-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--tone);
+}
+
+.willies-page .gambler-policy,
+.willies-page .gambler-motto,
+.willies-page .gambler-last {
+  color: var(--ink-dim);
+}
+
+.willies-page .gambler-motto {
+  font-style: italic;
+}
+
+.willies-page .gambler-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.willies-page .gambler-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.willies-page .gambler-stats dt {
+  font-size: 0.875rem;
+  color: var(--ink-dim);
+}
+
+.willies-page .gambler-stats dd {
+  font-size: 1.6rem;
+}
+
+.willies-page .crown {
+  display: inline-block;
+  animation: willies-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes willies-bob {
+  50% { transform: translateY(-3px); }
+}
+
+.willies-page .share {
+  display: flex;
+  height: 1.75rem;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.35);
+  border-radius: 0.5rem;
+}
+
+.willies-page .share-segment {
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  transition: width 200ms ease;
+}
+
+.willies-page .share-0 { background: #7a2f8f; }
+.willies-page .share-1 { background: #a03a62; }
+.willies-page .share-2 { background: #8a6a1f; }
+.willies-page .share-3 { background: #2d6f8f; }
+.willies-page .share-4 { background: #4f7a2a; }
+.willies-page .share-5 { background: #8f4a2d; }
+
+/* Gambler page */
+
+.willies-page .gambler-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.willies-page .gambler-view {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .willies-page .gambler-view { grid-template-columns: 1fr; }
+}
+
+.willies-page .thinking,
+.willies-page .chart-card {
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  border-radius: 1rem;
+}
+
+.willies-page .thinking-note {
+  color: var(--ink-dim);
+  margin-bottom: 1rem;
+}
+
+.willies-page .ab-progress {
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.35);
+  border: 0;
+  border-radius: 0.4rem;
+}
+
+.willies-page .ab-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.willies-page .ab-progress::-webkit-progress-value {
+  background: var(--tone);
+  border-radius: 0.4rem;
+  transition: width 200ms ease;
+}
+
+.willies-page .ab-progress::-moz-progress-bar {
+  background: var(--tone);
+  border-radius: 0.4rem;
+}
+
+/* Charts */
+
+.willies-page .chart {
+  width: 100%;
+  height: auto;
+}
+
+.willies-page .axis {
+  stroke: var(--panel-edge);
+  stroke-width: 2;
+}
+
+.willies-page .axis-label {
+  fill: var(--ink-dim);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.willies-page .regret-line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px var(--tone));
+}
+
+.willies-page .odds-change {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.willies-page .posterior {
+  fill: color-mix(in srgb, var(--tone) 12%, transparent);
+  stroke: var(--tone);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.willies-page .peak-label {
+  font-size: 22px;
+  fill: var(--ink);
+}
+
+.willies-page .truth {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+
+.willies-page .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.willies-page .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.willies-page .legend-item::before {
+  content: "";
+  width: 1.25rem;
+  height: 4px;
+  background: var(--tone);
+  border-radius: 2px;
+}
+
+.willies-page .legend-odds::before {
+  background: repeating-linear-gradient(90deg, var(--red) 0 5px, transparent 5px 9px);
+}
+
+.willies-page .rate-bars {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.willies-page .rate-row {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.willies-page .rate-track {
+  position: relative;
+  height: 1.25rem;
+  background: rgb(0 0 0 / 0.35);
+  border-radius: 0.4rem;
+}
+
+.willies-page .rate-fill,
+.willies-page .rate-bound {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0.4rem;
+  transition: width 200ms ease;
+}
+
+.willies-page .rate-fill {
+  background: var(--tone, var(--gold));
+}
+
+.willies-page .rate-bound {
+  background: var(--tone, var(--gold));
+  opacity: 0.3;
+}
+
+.willies-page .rate-truth {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+.willies-page .rate-value {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .willies-page .sign-name,
+  .willies-page .sign-tagline,
+  .willies-page .last-call,
+  .willies-page .crown,
+  .willies-page .reels-spin .reel {
+    animation: none;
+  }
+}

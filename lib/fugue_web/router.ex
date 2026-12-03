@@ -7,7 +7,7 @@ defmodule FugueWeb.Router do
   #   - 'wasm-unsafe-eval' lets the petri and glissando WebAssembly compile.
   #   - Inline styles stay allowed: LiveView patches `style` attributes, and
   #     the charts set them.
-  #   - Google Fonts serves /amigos its stylesheet and fonts.
+  #   - Google Fonts serves /amigos and /lab/willies their stylesheets and fonts.
   # connect-src 'self' covers the LiveView websocket on the same host.
   # The policy is one literal string because Sobelow reads only a literal.
   pipeline :browser do
@@ -42,6 +42,8 @@ defmodule FugueWeb.Router do
     live "/lab", LabLive.Index
     live "/lab/gam", LabLive.Gam
     live "/lab/bayes", LabLive.Bayes
+    live "/lab/willies", WilliesLive, :floor
+    live "/lab/willies/gambler/:gambler", WilliesLive, :gambler
     live "/color", ColorLive
     live "/amigos", AmigosLive
   end

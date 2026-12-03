@@ -1,0 +1,49 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+\usepgfplotslibrary{groupplots}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{groupplot}[
+    willies,
+    group style = {group size=3 by 1, horizontal sep=1.6cm},
+    width = 5.6cm,
+    height = 5cm,
+    ymin = 0, ymax = 260,
+    xmode = log,
+    log ticks with fixed point,
+    every axis plot/.append style = {mark=*, mark size=1.4pt},
+  ]
+    \nextgroupplot[
+      title = {The Greedy One},
+      xlabel = {$\varepsilon$},
+      ylabel = {Mean regret (\$)},
+      xtick = {0.01, 0.03, 0.1, 0.3},
+      xticklabels = {0.01, 0.03, 0.1, 0.3},
+    ]
+    \addplot[color=greedy, solid] table[x=value, y=steadyMean] {\datadir/sweep-epsilon.csv};
+    \addplot[color=greedy, dashed] table[x=value, y=shiftMean] {\datadir/sweep-epsilon.csv};
+
+    \nextgroupplot[
+      title = {The Pure A/B Tester},
+      xlabel = {Test pulls per machine, $m$},
+      xtick = {5, 10, 30, 100},
+      xticklabels = {5, 10, 30, 100},
+    ]
+    \addplot[color=abtester, solid] table[x=value, y=steadyMean] {\datadir/sweep-ab.csv};
+    \addplot[color=abtester, dashed] table[x=value, y=shiftMean] {\datadir/sweep-ab.csv};
+
+    \nextgroupplot[
+      title = {The Goldfish},
+      xlabel = {Memory, $1 / (1 - \gamma)$ rounds},
+      xtick = {10, 30, 100, 300, 1000},
+      xticklabels = {10, 30, 100, 300, 1000},
+      legend style = {at={(1.05, 1)}, anchor=north west},
+    ]
+    \addplot[color=goldfish, solid] table[x expr=1/(1-\thisrow{value}), y=steadyMean] {\datadir/sweep-discount.csv};
+    \addlegendentry{Steady floor}
+    \addplot[color=goldfish, dashed] table[x expr=1/(1-\thisrow{value}), y=shiftMean] {\datadir/sweep-discount.csv};
+    \addlegendentry{Odds change at 500}
+  \end{groupplot}
+\end{tikzpicture}
+\end{document}
