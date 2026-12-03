@@ -8,6 +8,7 @@ defmodule FugueWeb.LabLiveTest do
       {:ok, _view, html} = live(conn, "/lab")
       assert html =~ ~s(href="/lab/gam")
       assert html =~ ~s(href="/lab/bayes")
+      assert html =~ ~s(href="/lab/willies")
     end
   end
 

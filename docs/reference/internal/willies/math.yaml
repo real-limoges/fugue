@@ -1,0 +1,60 @@
+# Journal layout for math.md; see README.md in this directory for the command.
+subtitle: "Five Bandit Policies on a Simulated Casino Floor"
+author: "Real Limoges"
+date: "December 2026"
+abstract: |
+  One-Armed Willie's is an interactive demonstration in which five multi-armed bandit policies play the same five Bernoulli slot machines, with every payout shared between policies that choose the same machine in the same round.
+  This paper states the model, defines the pseudo-regret the demonstration reports, and gives the decision rule of each policy: $\varepsilon$-greedy, UCB1, Thompson sampling, discounted Thompson sampling, and a fixed test-then-commit A/B tester.
+  Over 2,000 simulated nights of 1,000 rounds, Thompson sampling has the lowest mean regret (\$27.06), followed by $\varepsilon$-greedy (\$45.40), the A/B tester (\$51.67), discounted Thompson (\$64.29) and UCB1 (\$85.53).
+  Over 10,000 rounds only Thompson sampling grows more slowly than the Lai–Robbins rate for this floor.
+  The A/B tester commits to an inferior machine on 11.1% of nights, most often to the machine whose rate is closest to the best.
+  When the payout rates rotate halfway through the night, the ranking changes: discounted Thompson, which forgets old pulls, finishes lowest, and UCB1, which never stops exploring, adds the least regret after the change.
+  Sweeps of each policy's one setting show the tradeoff between a steady floor and a changing one.
+
+  *Keywords:* multi-armed bandits, regret, Thompson sampling, discounted Thompson sampling, UCB1, epsilon-greedy, A/B testing, non-stationary bandits.
+documentclass: article
+classoption: [11pt, letterpaper]
+geometry: [margin=1in]
+numbersections: true
+colorlinks: true
+linkcolor: "black"
+urlcolor: "blue!50!black"
+mainfont: texgyretermes
+mainfontoptions:
+  - Extension=.otf
+  - UprightFont=*-regular
+  - BoldFont=*-bold
+  - ItalicFont=*-italic
+  - BoldItalicFont=*-bolditalic
+mathfont: texgyretermes-math.otf
+monofont: Menlo
+monofontoptions: [Scale=0.85]
+header-includes:
+  - |
+    ```{=latex}
+    \usepackage{needspace}
+    \usepackage{caption}
+    \captionsetup{font=small, labelfont=bf, labelsep=period}
+    \usepackage{fancyhdr}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyhead[L]{\small\itshape Preprint}
+    \fancyhead[R]{\small\itshape Regret at One-Armed Willie's}
+    \fancyfoot[C]{\small\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+    \usepackage[switch, modulo]{lineno}
+    \renewcommand{\linenumberfont}{\normalfont\tiny\color{gray}}
+    \AtBeginDocument{\linenumbers}
+    \makeatletter
+    \def\fps@figure{tbp}
+    \def\fps@table{tbp}
+    \makeatother
+    \usepackage{titlesec}
+    \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+    \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+    \titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{0.8em}{}
+    \renewenvironment{abstract}
+      {\small\begin{center}\bfseries Abstract\end{center}\list{}{\leftmargin=3em\rightmargin=3em}\item\relax}
+      {\endlist}
+    ```

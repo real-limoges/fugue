@@ -15,7 +15,7 @@ defmodule FugueWeb.LabLive.Index do
       <.index_header kicker="lab" title="Statistical experiments">
         Stats ideas I wanted to see drawn out. Each one goes after a single
         thing about a model and stops there, so they're rougher than the rest
-        of the site (on purpose, mostly), and there are two so far.
+        of the site (on purpose, mostly), and there are three so far.
       </.index_header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -40,6 +40,18 @@ defmodule FugueWeb.LabLive.Index do
           Lost keys, Bay Area earthquakes, and a yes-or-no call. Each one ends
           with a distribution over the thing you didn't know, and once you have
           that, every question you actually care about is an integral over it.
+        </.index_card>
+
+        <.index_card
+          href={~p"/lab/willies"}
+          category="Bandits"
+          title="One-Armed Willie's"
+          accent="secondary"
+        >
+          Five gamblers sit at the same five slot machines, each with a
+          different bandit policy, and every pull lands on all of them at
+          once. The floor keeps score in regret, and the house can change
+          the odds partway through the night.
         </.index_card>
       </div>
 

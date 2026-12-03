@@ -10,6 +10,7 @@
 @import "./palettes/color.css";
 @import "./palettes/menagerie.css";
 @import "./mood_tour.css";
+@import "./willies.css";
 @source "../css";
 @source "../js";
 @source "../../lib/fugue_web";

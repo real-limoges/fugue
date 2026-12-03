@@ -8,6 +8,14 @@ defmodule FugueWeb.Updates do
 
   @entries [
     %Entry{
+      title: "One-Armed Willie's",
+      description:
+        "Five bandit policies play the same slot machines, and the floor keeps " <>
+          "score in regret. Lab is in the header now too.",
+      url: "/lab/willies",
+      date: ~D[2026-12-03]
+    },
+    %Entry{
       title: "¡Amigos!",
       description:
         "A recap of one Arrested Development episode that keeps adding layers " <>

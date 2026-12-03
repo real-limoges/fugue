@@ -1,0 +1,17 @@
+\documentclass[border=4pt]{standalone}
+\input{docs/reference/internal/figures/common}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    willies,
+    xlabel = {Round},
+    ylabel = {Mean regret (\$)},
+    xmin = 0, xmax = 1000,
+    ymin = 0, ymax = 100,
+    legend pos = north west,
+  ]
+    \allregretlines{regret}
+  \end{axis}
+\end{tikzpicture}
+\end{document}
