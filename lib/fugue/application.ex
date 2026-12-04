@@ -10,6 +10,7 @@ defmodule Fugue.Application do
     children = [
       FugueWeb.Telemetry,
       {Phoenix.PubSub, name: Fugue.PubSub},
+      Fugue.Loader,
       FugueWeb.Endpoint
     ]
 
