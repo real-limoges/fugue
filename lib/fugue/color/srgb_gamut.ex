@@ -50,19 +50,15 @@ defmodule Fugue.Color.SrgbGamut do
 
   @doc """
   The gamut as a PNG binary. The top row is the highest y, as on the
-  diagram. Cached in `:persistent_term` after the first call.
+  diagram. Raises if `load!/0` has not run.
   """
   @spec png() :: binary()
-  def png do
-    case :persistent_term.get({__MODULE__, :png}, nil) do
-      nil ->
-        png = encode_png(length(xs()), length(ys()), rows())
-        :persistent_term.put({__MODULE__, :png}, png)
-        png
+  def png, do: :persistent_term.get({__MODULE__, :png})
 
-      png ->
-        png
-    end
+  @doc "Paints the PNG and stores it in `:persistent_term`. Called once, at boot."
+  @spec load!() :: :ok
+  def load! do
+    :persistent_term.put({__MODULE__, :png}, encode_png(length(xs()), length(ys()), rows()))
   end
 
   @doc "Where the PNG's outer edges fall, in chromaticity units."

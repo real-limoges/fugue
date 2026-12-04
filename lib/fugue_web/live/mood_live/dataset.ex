@@ -11,7 +11,7 @@ defmodule FugueWeb.MoodLive.Dataset do
   is not copied onto the reading process's heap, so sockets that assign it
   share one copy.
 
-  Same shape as `Fugue.Color.SrgbGamut.png/0`: computed on first use.
+  `Fugue.Loader` computes it at boot, before the endpoint starts.
   `mix fugue.perf` times the individual steps of `compute/0`.
   """
 
@@ -39,21 +39,13 @@ defmodule FugueWeb.MoodLive.Dataset do
           dates: [DataTransforms.iso_date()]
         }
 
-  @doc "The dataset, computed on the first call and shared after that."
-  @spec load() :: t()
-  def load do
-    case :persistent_term.get(@key, nil) do
-      nil ->
-        :persistent_term.put(@key, compute())
-        # Read it back rather than returning compute/0's result: that one
-        # lives on this process's heap, and the caller would keep a private
-        # copy instead of sharing the stored one.
-        :persistent_term.get(@key)
+  @doc "Computes the dataset and stores it. Called once, at boot."
+  @spec load!() :: :ok
+  def load!, do: :persistent_term.put(@key, compute())
 
-      dataset ->
-        dataset
-    end
-  end
+  @doc "The shared dataset. Raises if `load!/0` has not run."
+  @spec load() :: t()
+  def load, do: :persistent_term.get(@key)
 
   @doc """
   Runs the whole analysis. Clustering and gap analysis each run their own
