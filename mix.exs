@@ -77,9 +77,6 @@ defmodule Fugue.MixProject do
        app: false,
        compile: false,
        depth: 1},
-      {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:bandit, "~> 1.5"},
       {:stream_data, "~> 1.0", only: :test},
@@ -108,7 +105,7 @@ defmodule Fugue.MixProject do
         "tailwind.install --if-missing",
         "esbuild.install --if-missing",
         "cmd npm --prefix assets install",
-        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/*.wasm priv/static/vendor/petri/wasm/'",
+        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/boids.wasm assets/vendor/petri/wasm/langton.wasm assets/vendor/petri/wasm/oscillators.wasm assets/vendor/petri/wasm/sandpile.wasm priv/static/vendor/petri/wasm/'",
         "cmd sh -c 'mkdir -p priv/static/vendor/glissando && cp assets/vendor/glissando/glissando_bg.wasm assets/vendor/glissando/glissando.js priv/static/vendor/glissando/'"
       ],
       "assets.format": ["cmd npm --prefix assets run format"],
@@ -117,14 +114,14 @@ defmodule Fugue.MixProject do
       "assets.typecheck": ["cmd npm --prefix assets run typecheck"],
       "assets.build": [
         "compile",
-        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/*.wasm priv/static/vendor/petri/wasm/'",
+        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/boids.wasm assets/vendor/petri/wasm/langton.wasm assets/vendor/petri/wasm/oscillators.wasm assets/vendor/petri/wasm/sandpile.wasm priv/static/vendor/petri/wasm/'",
         "cmd sh -c 'mkdir -p priv/static/vendor/glissando && cp assets/vendor/glissando/glissando_bg.wasm assets/vendor/glissando/glissando.js priv/static/vendor/glissando/'",
         "tailwind fugue",
         "esbuild fugue"
       ],
       "assets.deploy": [
         "cmd npm --prefix assets install --omit=dev",
-        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/*.wasm priv/static/vendor/petri/wasm/'",
+        "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/boids.wasm assets/vendor/petri/wasm/langton.wasm assets/vendor/petri/wasm/oscillators.wasm assets/vendor/petri/wasm/sandpile.wasm priv/static/vendor/petri/wasm/'",
         "cmd sh -c 'mkdir -p priv/static/vendor/glissando && cp assets/vendor/glissando/glissando_bg.wasm assets/vendor/glissando/glissando.js priv/static/vendor/glissando/'",
         "tailwind fugue --minify",
         "esbuild fugue --minify",

@@ -59,8 +59,6 @@ config :fugue, FugueWeb.Endpoint,
     patterns: [
       # Static assets, except user uploads
       ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)$",
-      # Gettext translations
-      ~r"priv/gettext/.*\.po$",
       # Router, Controllers, LiveViews and LiveComponents
       ~r"lib/fugue_web/router\.ex$",
       ~r"lib/fugue_web/(controllers|live|components)/.*\.(ex|heex)$"
