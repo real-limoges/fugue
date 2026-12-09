@@ -38,7 +38,6 @@ defmodule FugueWeb.Router do
     live "/menagerie/quantum-walk", MenagerieLive.QuantumWalk
     live "/menagerie/quantum-stats", MenagerieLive.QuantumStats
     live "/menagerie/sandpile", MenagerieLive.Sandpile
-    live "/clouds", CloudsLive
     live "/lab", LabLive.Index
     live "/lab/gam", LabLive.Gam
     live "/lab/bayes", LabLive.Bayes

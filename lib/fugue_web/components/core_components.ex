@@ -24,7 +24,7 @@ defmodule FugueWeb.CoreComponents do
 
   ## Examples
 
-      <.source_link repos={["petri", {"fugue", "lib/fugue_web/live/clouds_live.ex"}]} />
+      <.source_link repos={["petri", {"fugue", "lib/fugue_web/live/menagerie_live"}]} />
   """
   attr :repos, :list,
     required: true,

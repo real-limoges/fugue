@@ -8,7 +8,6 @@ defmodule Fugue.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      FugueWeb.Telemetry,
       {Phoenix.PubSub, name: Fugue.PubSub},
       Fugue.Loader,
       FugueWeb.Endpoint

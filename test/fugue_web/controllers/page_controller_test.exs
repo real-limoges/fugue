@@ -54,13 +54,4 @@ defmodule FugueWeb.PageControllerTest do
       assert html =~ target
     end
   end
-
-  # /clouds stays routable for anyone holding the URL, but nothing on the
-  # site should point at it. If a link comes back, it comes back on purpose.
-  test "no page links to /clouds", %{conn: conn} do
-    for path <- [~p"/", ~p"/about", ~p"/code"] do
-      html = conn |> get(path) |> html_response(200)
-      refute html =~ ~s(href="/clouds")
-    end
-  end
 end

@@ -18,7 +18,7 @@ defmodule FugueWeb do
   """
 
   @spec static_paths() :: [String.t(), ...]
-  def static_paths, do: ~w(assets fonts images vendor favicon.ico robots.txt)
+  def static_paths, do: ~w(assets images vendor favicon.ico robots.txt)
 
   # Each of the functions below returns the quoted block that
   # `use FugueWeb, :<name>` injects.
@@ -46,8 +46,6 @@ defmodule FugueWeb do
   def controller do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
-
-      use Gettext, backend: FugueWeb.Gettext
 
       import Plug.Conn
 
@@ -89,9 +87,6 @@ defmodule FugueWeb do
 
   defp html_helpers do
     quote do
-      # Translation
-      use Gettext, backend: FugueWeb.Gettext
-
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
