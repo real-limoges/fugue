@@ -281,8 +281,7 @@ defmodule FugueWeb.WilliesLive.CasinoComponents do
         <% :exploring -> %>
           <p class="thinking-note">
             Testing every machine evenly: <span class="num">{@done}</span>
-            of <span class="num">{@budget}</span>
-            pulls.
+            of <span class="num">{@budget}</span> pulls.
           </p>
           <progress id="ab-progress" class="ab-progress" value={@done} max={@budget} />
         <% {:choosing, [machine]} -> %>

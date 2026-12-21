@@ -103,6 +103,7 @@ defmodule Fugue.MixProject do
       ],
       "assets.setup": [
         "tailwind.install --if-missing",
+        &resign_tailwind/1,
         "esbuild.install --if-missing",
         "cmd npm --prefix assets install",
         "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/boids.wasm assets/vendor/petri/wasm/langton.wasm assets/vendor/petri/wasm/oscillators.wasm assets/vendor/petri/wasm/sandpile.wasm priv/static/vendor/petri/wasm/'",
@@ -116,6 +117,7 @@ defmodule Fugue.MixProject do
         "compile",
         "cmd sh -c 'mkdir -p priv/static/vendor/petri/wasm && cp assets/vendor/petri/wasm/boids.wasm assets/vendor/petri/wasm/langton.wasm assets/vendor/petri/wasm/oscillators.wasm assets/vendor/petri/wasm/sandpile.wasm priv/static/vendor/petri/wasm/'",
         "cmd sh -c 'mkdir -p priv/static/vendor/glissando && cp assets/vendor/glissando/glissando_bg.wasm assets/vendor/glissando/glissando.js priv/static/vendor/glissando/'",
+        &resign_tailwind/1,
         "tailwind fugue",
         "esbuild fugue"
       ],
@@ -165,4 +167,16 @@ defmodule Fugue.MixProject do
       ]
     ]
   end
+
+  # macOS kills the downloaded tailwind binary over its invalid signature, so
+  # re-sign it ad hoc. A version bump re-downloads it, hence every setup and build.
+  defp resign_tailwind(_args), do: resign_tailwind_on(:os.type())
+
+  defp resign_tailwind_on({:unix, :darwin}) do
+    path = Tailwind.bin_path()
+    {_, 0} = System.cmd("codesign", ["--force", "--sign", "-", path], stderr_to_stdout: true)
+    Mix.shell().info("Re-signed #{Path.basename(path)} for macOS")
+  end
+
+  defp resign_tailwind_on(_other_os), do: :ok
 end

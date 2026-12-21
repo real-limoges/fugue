@@ -292,22 +292,19 @@ defmodule FugueWeb.AmigosLive.Stage do
         <span
           aria-hidden="true"
           class="inline-block size-2 rounded-full bg-(--amigos-blue) ring-1 ring-base-content/70 -ml-[13px] mr-1.5"
-        ></span>
-        Starla's blueprint paper
+        ></span> Starla's blueprint paper
       </p>
       <p class="absolute top-[33%] left-[64%] text-[10px] font-medium motion-safe:animate-amigos-in">
         <span
           aria-hidden="true"
           class="inline-block size-2 rounded-full bg-(--amigos-blue) ring-1 ring-base-content/70 -ml-[13px] mr-1.5"
-        ></span>
-        the picture of George Sr.
+        ></span> the picture of George Sr.
       </p>
       <p class="absolute top-[55%] left-[64%] text-[10px] font-medium motion-safe:animate-amigos-in">
         <span
           aria-hidden="true"
           class="inline-block size-2 rounded-full bg-(--amigos-blue) ring-1 ring-base-content/70 -ml-[13px] mr-1.5"
-        ></span>
-        "When do you want us to start building?"
+        ></span> "When do you want us to start building?"
       </p>
       <div
         aria-hidden="true"
@@ -318,8 +315,7 @@ defmodule FugueWeb.AmigosLive.Stage do
         <span
           aria-hidden="true"
           class="inline-block size-2 rounded-full bg-(--amigos-blue) ring-1 ring-base-content/70 -ml-[13px] mr-1.5"
-        ></span>
-        a blue smear, where Tobias is tackled
+        ></span> a blue smear, where Tobias is tackled
       </p>
       <p class="sr-only">{@blueprint.summary}</p>
     </div>

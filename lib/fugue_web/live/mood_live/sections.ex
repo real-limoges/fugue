@@ -243,8 +243,7 @@ defmodule FugueWeb.MoodLive.Sections do
           Anyway. My doctor put me on a mood chart. Five numbers a night; how the day went. I did it because I was told to, and I kept doing it long enough that it turned into a dataset. A few hundred days in, there was enough to ask what
           <em>the data</em>
           thought my states were, instead of what a diagnostic manual said they should be. The algorithm I ended up using lets a day belong
-          <em>partly</em>
-          to more than one state.
+          <em>partly</em> to more than one state.
         </p>
         <p class="text-sm text-base-content/75 leading-relaxed">
           If "fuzzy clustering" doesn't mean anything yet, drag the dot below.
