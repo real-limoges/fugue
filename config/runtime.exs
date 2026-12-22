@@ -25,13 +25,6 @@ if config_env() != :test do
     http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 end
 
-# In docker dev, Phoenix needs to listen on all interfaces so the host
-# port-forward can reach it. config/dev.exs binds to 127.0.0.1 by default
-# which is invisible from outside the container.
-if config_env() == :dev and System.get_env("PHX_SERVER") do
-  config :fugue, FugueWeb.Endpoint, http: [ip: {0, 0, 0, 0}]
-end
-
 if config_env() == :prod do
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you

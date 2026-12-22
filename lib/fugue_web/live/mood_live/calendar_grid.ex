@@ -342,11 +342,10 @@ defmodule FugueWeb.MoodLive.CalendarGrid do
 
   defp gap_dates_set(nil), do: MapSet.new()
 
-  defp gap_dates_set(%{"start" => start, "length" => length}) do
-    len = if is_binary(length), do: String.to_integer(length), else: length
+  defp gap_dates_set(%{"start" => start, "length" => length}) when is_integer(length) do
     start_date = Date.from_iso8601!(start)
 
-    0..(len - 1)
+    0..(length - 1)
     |> Enum.map(&(Date.add(start_date, &1) |> Date.to_iso8601()))
     |> MapSet.new()
   end

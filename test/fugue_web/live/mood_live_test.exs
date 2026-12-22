@@ -151,6 +151,37 @@ defmodule FugueWeb.MoodLiveTest do
 
       assert :sys.get_state(view.pid).socket.assigns.focus == :none
     end
+
+    test "gap_selected focuses the gap with an integer length", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/mood")
+
+      html = render_hook(view, "gap_selected", %{"start" => "2024-01-01", "length" => "3"})
+
+      assert :sys.get_state(view.pid).socket.assigns.focus ==
+               {:gap, %{"start" => "2024-01-01", "length" => 3}}
+
+      assert html =~ "has-gap-highlight"
+    end
+
+    test "gap_selected ignores a malformed start or length", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/mood")
+
+      for {start, length} <- [
+            {"2024-01-01", "abc"},
+            {"2024-01-01", "0"},
+            {"2024-01-01", "-4"},
+            {"2024-01-01", "3x"},
+            {"2024-01-01", "99999999"},
+            {"not-a-date", "3"},
+            {"2024-02-30", "3"},
+            {nil, "3"},
+            {"2024-01-01", 3}
+          ] do
+        render_hook(view, "gap_selected", %{"start" => start, "length" => length})
+      end
+
+      assert :sys.get_state(view.pid).socket.assigns.focus == :none
+    end
   end
 
   describe "mood transitions list" do

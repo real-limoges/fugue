@@ -40,6 +40,19 @@ defmodule FugueWeb.WilliesLiveTest do
     assert view |> element("#round") |> render() =~ ">0<"
   end
 
+  test "speed applies a known speed and ignores an unknown one", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/lab/willies")
+
+    render_click(view, "speed", %{"speed" => "brisk"})
+    assert :sys.get_state(view.pid).socket.assigns.speed == :brisk
+
+    for bad <- ["warp", "", "BRISK", nil, 3] do
+      render_click(view, "speed", %{"speed" => bad})
+    end
+
+    assert :sys.get_state(view.pid).socket.assigns.speed == :brisk
+  end
+
   test "the house changing the odds is marked on the chart", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/lab/willies")
 

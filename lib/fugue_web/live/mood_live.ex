@@ -5,6 +5,8 @@ defmodule FugueWeb.MoodLive do
 
   alias FugueWeb.MoodLive.{Dataset, DataTransforms, ExperiencePanel, Focus, Sections}
 
+  @max_gap_days 3660
+
   # `dataset` is `:loading` until the connected mount has loaded it, then a
   # `%Dataset{}`, which every section reads from.
   def mount(_params, _session, socket) do
@@ -41,8 +43,13 @@ defmodule FugueWeb.MoodLive do
   end
 
   def handle_event("gap_selected", %{"start" => start, "length" => length}, socket) do
-    gap = %{"start" => start, "length" => length}
-    {:noreply, assign(socket, :focus, Focus.select_gap(socket.assigns.focus, gap))}
+    case parse_gap(start, length) do
+      {:ok, gap} ->
+        {:noreply, assign(socket, :focus, Focus.select_gap(socket.assigns.focus, gap))}
+
+      :error ->
+        {:noreply, socket}
+    end
   end
 
   # The browser has already swapped the elements (Sections.skip_intro_js/0);
@@ -196,4 +203,15 @@ defmodule FugueWeb.MoodLive do
 
   defp focused_gap({:gap, gap}), do: gap
   defp focused_gap(_), do: nil
+
+  defp parse_gap(start, length) when is_binary(start) and is_binary(length) do
+    with {:ok, _date} <- Date.from_iso8601(start),
+         {days, ""} when days in 1..@max_gap_days <- Integer.parse(length) do
+      {:ok, %{"start" => start, "length" => days}}
+    else
+      _invalid -> :error
+    end
+  end
+
+  defp parse_gap(_start, _length), do: :error
 end
