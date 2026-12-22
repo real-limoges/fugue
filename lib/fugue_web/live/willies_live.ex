@@ -56,8 +56,10 @@ defmodule FugueWeb.WilliesLive do
   def handle_event("pull", _params, socket), do: {:noreply, play_rounds(socket, 1)}
 
   def handle_event("speed", %{"speed" => param}, socket) do
-    {:ok, speed} = Pace.from_param(param)
-    {:noreply, assign(socket, :speed, speed)}
+    case Pace.from_param(param) do
+      {:ok, speed} -> {:noreply, assign(socket, :speed, speed)}
+      :error -> {:noreply, socket}
+    end
   end
 
   def handle_event("change_odds", _params, socket) do

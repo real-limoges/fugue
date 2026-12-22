@@ -10,6 +10,9 @@ defmodule FugueWeb.ColorLive do
 
   alias FugueWeb.ColorLive.Splashes
 
+  @lambda_min 380
+  @lambda_max 700
+
   @impl true
   def mount(_params, _session, socket) do
     {:ok,
@@ -31,7 +34,10 @@ defmodule FugueWeb.ColorLive do
   end
 
   def handle_event("set_lambda", %{"lambda" => v}, socket) do
-    {:noreply, assign(socket, :lambda, String.to_integer(v) * 1.0)}
+    case parse_lambda(v) do
+      {:ok, lambda} -> {:noreply, assign(socket, :lambda, lambda)}
+      :error -> {:noreply, socket}
+    end
   end
 
   def handle_event("cycle_metamer", %{"dir" => dir}, socket) do
@@ -49,6 +55,16 @@ defmodule FugueWeb.ColorLive do
   # raises: the buttons only ever send these two.
   defp cycle(i, "next", n), do: Integer.mod(i + 1, n)
   defp cycle(i, "prev", n), do: Integer.mod(i - 1, n)
+
+  # Bounds match the slider in Splashes.
+  defp parse_lambda(v) when is_binary(v) do
+    case Integer.parse(v) do
+      {nm, ""} when nm in @lambda_min..@lambda_max -> {:ok, nm * 1.0}
+      _invalid -> :error
+    end
+  end
+
+  defp parse_lambda(_v), do: :error
 
   @impl true
   def render(assigns) do

@@ -49,14 +49,10 @@ defmodule FugueWeb.LabLive.Bayes do
   end
 
   @impl true
-  def handle_event("search_cell", %{"index" => i}, socket) do
-    i = String.to_integer(i)
-
-    cond do
-      socket.assigns.search_state != :searching -> {:noreply, socket}
-      MapSet.member?(socket.assigns.search_searched, i) -> {:noreply, socket}
-      i == socket.assigns.search_truth -> {:noreply, mark_found(socket, i)}
-      true -> {:noreply, mark_empty(socket, i)}
+  def handle_event("search_cell", %{"index" => raw}, socket) do
+    case parse_cell(raw) do
+      {:ok, i} -> {:noreply, search(socket, i)}
+      :error -> {:noreply, socket}
     end
   end
 
@@ -90,6 +86,24 @@ defmodule FugueWeb.LabLive.Bayes do
 
       :error ->
         {:noreply, socket}
+    end
+  end
+
+  defp parse_cell(raw) when is_binary(raw) do
+    case Integer.parse(raw) do
+      {i, ""} when i >= 0 and i < @cells -> {:ok, i}
+      _invalid -> :error
+    end
+  end
+
+  defp parse_cell(_raw), do: :error
+
+  defp search(socket, i) do
+    cond do
+      socket.assigns.search_state != :searching -> socket
+      MapSet.member?(socket.assigns.search_searched, i) -> socket
+      i == socket.assigns.search_truth -> mark_found(socket, i)
+      true -> mark_empty(socket, i)
     end
   end
 

@@ -16,4 +16,22 @@ defmodule FugueWeb.ColorLiveTest do
       assert html =~ ~s(id="#{id}"), "missing section anchor id=#{id}"
     end
   end
+
+  describe "set_lambda" do
+    test "sets the wavelength from the slider value", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/color")
+      render_hook(view, "set_lambda", %{"lambda" => "600"})
+      assert :sys.get_state(view.pid).socket.assigns.lambda == 600.0
+    end
+
+    test "ignores a malformed or out-of-range value", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/color")
+
+      for v <- ["abc", "", "600nm", "379", "701", "-5", 600, nil] do
+        render_hook(view, "set_lambda", %{"lambda" => v})
+      end
+
+      assert :sys.get_state(view.pid).socket.assigns.lambda == 540.0
+    end
+  end
 end

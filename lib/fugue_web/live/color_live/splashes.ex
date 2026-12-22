@@ -640,7 +640,7 @@ defmodule FugueWeb.ColorLive.Splashes do
         </svg>
       </div>
 
-      <form phx-change="set_lambda" class="space-y-2">
+      <form id="lambda-form" phx-change="set_lambda" class="space-y-2">
         <input
           type="range"
           name="lambda"

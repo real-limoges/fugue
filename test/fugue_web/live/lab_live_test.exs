@@ -138,6 +138,19 @@ defmodule FugueWeb.LabLiveTest do
       assert MapSet.size(assigns.search_searched) == 0
       assert assigns.search_truth in 0..24
     end
+
+    test "search_cell ignores a malformed or out-of-range index", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/lab/bayes")
+      before = :sys.get_state(view.pid).socket.assigns
+
+      for index <- ["abc", "", "3x", "-1", "25", "99999999999999999999", 7, nil] do
+        render_hook(view, "search_cell", %{"index" => index})
+      end
+
+      after_ = :sys.get_state(view.pid).socket.assigns
+      assert after_.search_state == before.search_state
+      assert after_.search_searched == before.search_searched
+    end
   end
 
   describe "/lab/bayes: rate section" do
