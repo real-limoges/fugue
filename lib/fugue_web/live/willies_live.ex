@@ -62,6 +62,8 @@ defmodule FugueWeb.WilliesLive do
     end
   end
 
+  def handle_event("speed", _malformed, socket), do: {:noreply, socket}
+
   def handle_event("change_odds", _params, socket) do
     floor = Floor.change_odds(socket.assigns.floor)
 

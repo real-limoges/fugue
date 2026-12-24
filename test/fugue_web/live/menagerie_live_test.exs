@@ -226,6 +226,35 @@ defmodule FugueWeb.MenagerieLiveTest do
       assert assigns.params["count"] == 1500
       assert assigns.params["max_speed"] == 3.0
     end
+
+    test "the max speed slider starts at the preset's min speed", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/menagerie/boids")
+      render_hook(view, "preset", %{"name" => "chaos"})
+
+      assert view |> element(~s(input[name="max_speed"][min="2.0"])) |> has_element?()
+
+      view
+      |> element("form#slider-params")
+      |> render_change(%{"max_speed" => "0.5"})
+
+      assert :sys.get_state(view.pid).socket.assigns.params["max_speed"] == 2.0
+
+      render_hook(view, "reset", %{})
+      assert view |> element(~s(input[name="max_speed"][min="0.5"])) |> has_element?()
+    end
+
+    test "a refusal from the canvas is shown until the next change", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/menagerie/boids")
+
+      assert render_hook(view, "refused", %{"message" => "boids_set_speeds(2, 1) refused"}) =~
+               "boids_set_speeds(2, 1) refused"
+
+      view
+      |> element("form#slider-params")
+      |> render_change(%{"max_speed" => "4.0"})
+
+      refute has_element?(view, "#boids-refusal")
+    end
   end
 
   describe "mount /menagerie/sandpile" do

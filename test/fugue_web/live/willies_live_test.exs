@@ -50,6 +50,9 @@ defmodule FugueWeb.WilliesLiveTest do
       render_click(view, "speed", %{"speed" => bad})
     end
 
+    render_click(view, "speed", %{})
+    render_click(view, "speed", %{"pace" => "brisk"})
+
     assert :sys.get_state(view.pid).socket.assigns.speed == :brisk
   end
 

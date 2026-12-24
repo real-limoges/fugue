@@ -56,6 +56,8 @@ defmodule FugueWeb.LabLive.Bayes do
     end
   end
 
+  def handle_event("search_cell", _malformed, socket), do: {:noreply, socket}
+
   def handle_event("reset_search", _, socket) do
     {:noreply, new_search(socket)}
   end

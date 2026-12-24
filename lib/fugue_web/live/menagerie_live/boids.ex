@@ -26,23 +26,6 @@ defmodule FugueWeb.MenagerieLive.Boids do
     "crowd_threshold" => 8.0
   }
 
-  @sliders [
-    Slider.new(
-      key: "count",
-      label: "Flock size",
-      min: 50,
-      max: 3000,
-      step: 50,
-      cast: &trunc/1,
-      format: &Integer.to_string/1
-    ),
-    Slider.new(key: "sep_force", label: "Separation", min: 0.0, max: 0.3, step: 0.005),
-    Slider.new(key: "align_force", label: "Alignment", min: 0.0, max: 0.2, step: 0.002),
-    Slider.new(key: "cohesion_force", label: "Cohesion", min: 0.0, max: 0.02, step: 0.0002),
-    Slider.new(key: "max_speed", label: "Max speed", min: 0.5, max: 8.0, step: 0.1),
-    Slider.new(key: "trail_decay", label: "Trail persistence", min: 0.8, max: 0.999, step: 0.001)
-  ]
-
   @presets %{
     "tight_flock" => %{
       "count" => 1200,
@@ -87,12 +70,13 @@ defmodule FugueWeb.MenagerieLive.Boids do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, params: @defaults, sliders: @sliders)}
+    {:ok, assign(socket, params: @defaults, sliders: sliders(@defaults), refusal: :none)}
   end
 
   @impl true
   def handle_event("update_params", form, socket) do
-    AnimatedCard.handle_update_params(form, socket, @sliders, "boids:set_params")
+    socket = assign(socket, :refusal, :none)
+    AnimatedCard.handle_update_params(form, socket, socket.assigns.sliders, "boids:set_params")
   end
 
   def handle_event("preset", %{"name" => name}, socket) when is_map_key(@presets, name) do
@@ -100,12 +84,51 @@ defmodule FugueWeb.MenagerieLive.Boids do
 
     {:noreply,
      socket
-     |> assign(:params, preset)
+     |> assign(params: preset, sliders: sliders(preset), refusal: :none)
      |> push_event("boids:reset", preset)}
   end
 
   def handle_event("reset", _params, socket) do
-    AnimatedCard.handle_reset(socket, @defaults, "boids:reset")
+    socket
+    |> assign(sliders: sliders(@defaults), refusal: :none)
+    |> AnimatedCard.handle_reset(@defaults, "boids:reset")
+  end
+
+  def handle_event("refused", %{"message" => message}, socket) when is_binary(message) do
+    {:noreply, assign(socket, :refusal, message)}
+  end
+
+  # The max-speed slider starts at the current min speed, so it cannot ask
+  # petri for a max below the min, which petri refuses.
+  defp sliders(params) do
+    [
+      Slider.new(
+        key: "count",
+        label: "Flock size",
+        min: 50,
+        max: 3000,
+        step: 50,
+        cast: &trunc/1,
+        format: &Integer.to_string/1
+      ),
+      Slider.new(key: "sep_force", label: "Separation", min: 0.0, max: 0.3, step: 0.005),
+      Slider.new(key: "align_force", label: "Alignment", min: 0.0, max: 0.2, step: 0.002),
+      Slider.new(key: "cohesion_force", label: "Cohesion", min: 0.0, max: 0.02, step: 0.0002),
+      Slider.new(
+        key: "max_speed",
+        label: "Max speed",
+        min: Map.fetch!(params, "min_speed"),
+        max: 8.0,
+        step: 0.1
+      ),
+      Slider.new(
+        key: "trail_decay",
+        label: "Trail persistence",
+        min: 0.8,
+        max: 0.999,
+        step: 0.001
+      )
+    ]
   end
 
   @impl true
@@ -145,6 +168,10 @@ defmodule FugueWeb.MenagerieLive.Boids do
           data-crowd_threshold={@params["crowd_threshold"]}
         ></canvas>
       </div>
+
+      <p :if={@refusal != :none} id="boids-refusal" role="alert" class="text-sm text-error mb-4">
+        The flock refused that setting: {@refusal}
+      </p>
 
       <.figure_source
         note="Three steering rules (separation, alignment, cohesion) over a neighbor query, stepped in C and compiled to WASM. A slider change goes to the server and comes back as one event into the kernel's parameter struct; the stepping never leaves the tab."

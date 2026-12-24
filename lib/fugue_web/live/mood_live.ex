@@ -52,6 +52,8 @@ defmodule FugueWeb.MoodLive do
     end
   end
 
+  def handle_event("gap_selected", _malformed, socket), do: {:noreply, socket}
+
   # The browser has already swapped the elements (Sections.skip_intro_js/0);
   # these keep the server's render in step so the next patch agrees.
   def handle_event("skip_intro", _params, socket) do

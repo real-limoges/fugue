@@ -10,7 +10,7 @@ defmodule FugueWeb.ColorLive do
 
   alias FugueWeb.ColorLive.Splashes
 
-  @lambda_min 380
+  @lambda_min 390
   @lambda_max 700
 
   @impl true
@@ -39,6 +39,8 @@ defmodule FugueWeb.ColorLive do
       :error -> {:noreply, socket}
     end
   end
+
+  def handle_event("set_lambda", _malformed, socket), do: {:noreply, socket}
 
   def handle_event("cycle_metamer", %{"dir" => dir}, socket) do
     i = cycle(socket.assigns.metamer_index, dir, Splashes.metamer_pair_count())

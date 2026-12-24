@@ -147,6 +147,9 @@ defmodule FugueWeb.LabLiveTest do
         render_hook(view, "search_cell", %{"index" => index})
       end
 
+      render_hook(view, "search_cell", %{})
+      render_hook(view, "search_cell", %{"cell" => "3"})
+
       after_ = :sys.get_state(view.pid).socket.assigns
       assert after_.search_state == before.search_state
       assert after_.search_searched == before.search_searched
