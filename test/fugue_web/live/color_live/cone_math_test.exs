@@ -59,6 +59,31 @@ defmodule FugueWeb.ColorLive.ConeMathTest do
         assert y >= 30 and y <= 270
       end)
     end
+
+    test "every cone has a curve, so its shift keeps the plot inside the cones table" do
+      for cone <- [:l, :m, :s] do
+        assert ConeMath.cone_curve_points(cone) =~ ","
+      end
+    end
+  end
+
+  describe "cone_response/2" do
+    test "covers both plot ends for every cone" do
+      for cone <- [:l, :m, :s], lambda <- [ConeMath.lambda_min(), ConeMath.lambda_max()] do
+        assert is_float(ConeMath.cone_response(cone, lambda))
+      end
+    end
+
+    test "applies the cone's shift" do
+      {:ok, unshifted} = Fugue.Color.Cones.response(:l, 600)
+      assert ConeMath.cone_response(:l, 600 + ConeMath.cone_shift(:l)) == unshifted
+    end
+
+    test "raises outside the plot range" do
+      for lambda <- [ConeMath.lambda_min() - 1, ConeMath.lambda_max() + 1] do
+        assert_raise FunctionClauseError, fn -> ConeMath.cone_response(:m, lambda) end
+      end
+    end
   end
 
   describe "chromaticity coords" do

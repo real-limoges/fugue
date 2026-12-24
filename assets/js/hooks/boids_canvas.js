@@ -54,8 +54,6 @@ export const BoidsCanvas = {
       const rect = canvas.getBoundingClientRect()
       const width = Math.max(1, Math.floor(rect.width) || canvas.clientWidth || 640)
       const height = Math.max(1, Math.floor(rect.height) || canvas.clientHeight || 400)
-      canvas.width = width
-      canvas.height = height
       const ctx = canvas.getContext("2d")
       if (!ctx) throw new Error("BoidsCanvas: no 2D context")
 
@@ -67,9 +65,14 @@ export const BoidsCanvas = {
       boids.start(initial.count, width, height)
       boids.setParams(initial)
 
+      // Petri caps the sim size, so the canvas takes the size it settled on
+      // and CSS stretches it over the box.
+      canvas.width = boids.width()
+      canvas.height = boids.height()
+
       const initialColors = resolveThemeColors()
       let colorTable = buildColorTable(initialColors.base, initialColors.primary)
-      const image = ctx.createImageData(width, height)
+      const image = ctx.createImageData(boids.width(), boids.height())
 
       this._onThemeChanged = () => {
         const fresh = resolveThemeColors()
@@ -91,14 +94,27 @@ export const BoidsCanvas = {
       this._width = width
       this._height = height
 
+      // setParams is all or nothing, so after a refusal the flock keeps
+      // running on the settings it had.
+      /** @param {() => void} apply */
+      const applyOrReport = (apply) => {
+        try {
+          apply()
+        } catch (err) {
+          this.pushEvent("refused", { message: err instanceof Error ? err.message : String(err) })
+        }
+      }
+
       this.handleEvent("boids:set_params", (/** @type {BoidsParams} */ params) => {
-        boids.setParams(params)
+        applyOrReport(() => boids.setParams(params))
       })
 
       this.handleEvent("boids:reset", (/** @type {BoidsParams | null} */ params) => {
         const merged = { ...boids.DEFAULTS, ...(params || {}) }
-        boids.start(merged.count, this._width, this._height)
-        boids.setParams(merged)
+        applyOrReport(() => {
+          boids.start(merged.count, this._width, this._height)
+          boids.setParams(merged)
+        })
       })
     } catch (err) {
       console.error("[BoidsCanvas] mount failed:", err)

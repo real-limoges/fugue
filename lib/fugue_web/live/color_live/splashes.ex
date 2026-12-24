@@ -542,7 +542,7 @@ defmodule FugueWeb.ColorLive.Splashes do
 
     activations =
       Enum.map(cones, fn {cone, color} ->
-        response = Fugue.Color.Cones.response(cone, assigns.lambda - ConeMath.cone_shift(cone))
+        response = ConeMath.cone_response(cone, assigns.lambda)
         %{cone: cone, color: color, response: response, dot_y: ConeMath.cone_y_of(response)}
       end)
 
@@ -644,7 +644,7 @@ defmodule FugueWeb.ColorLive.Splashes do
         <input
           type="range"
           name="lambda"
-          min="380"
+          min="390"
           max="700"
           step="1"
           value={trunc(@lambda)}
@@ -653,8 +653,8 @@ defmodule FugueWeb.ColorLive.Splashes do
           aria-label="wavelength in nanometers"
         />
         <div class="font-mono text-xs text-base-content/50 [[data-theme=light]_&]:text-base-content/65 flex justify-between">
-          <span>380</span>
-          <span>λ = {trunc(@lambda)} nm</span>
+          <span>390</span>
+          <span>λ ={trunc(@lambda)} nm</span>
           <span>700</span>
         </div>
       </form>

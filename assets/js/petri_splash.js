@@ -18,6 +18,8 @@ const STEPS_PER_SECOND = 60
  * @typedef {object} PetriSim
  * @property {(n: number) => void} step
  * @property {() => Uint8Array} getPixels
+ * @property {() => number} width
+ * @property {() => number} height
  */
 
 /**
@@ -118,8 +120,6 @@ export async function initSplash(canvasId, simName, readingId) {
   // than the window, so a window-sized sim spent its time on rows nobody saw.
   const canvasW = Math.max(1, canvas.clientWidth || window.innerWidth)
   const canvasH = Math.max(1, canvas.clientHeight || window.innerHeight)
-  canvas.width = canvasW
-  canvas.height = canvasH
 
   const ctx = canvas.getContext("2d")
   if (!ctx) return null
@@ -127,9 +127,14 @@ export async function initSplash(canvasId, simName, readingId) {
   const mod = await sim.start(canvasW, canvasH)
   if (thisGeneration !== generation) return null
 
+  // Petri caps the sim size, so the canvas takes the size it settled on and
+  // CSS stretches it over the box.
+  canvas.width = mod.width()
+  canvas.height = mod.height()
+
   let lut = refreshColors()
-  const pixelCount = canvasW * canvasH
-  const image = ctx.createImageData(canvasW, canvasH)
+  const pixelCount = mod.width() * mod.height()
+  const image = ctx.createImageData(mod.width(), mod.height())
 
   const reading = readingId ? document.getElementById(readingId) : null
   const startTime = performance.now()

@@ -8,6 +8,16 @@ import { startRafLoop, mapPixels } from "../lib/canvas_loop.js"
 // on its own; only the canvas needs repainting when the theme flips.
 const AXIS = "var(--color-base-content)"
 
+/**
+ * The grid cell under an offset into the canvas box, from 0 to cells - 1.
+ * @param {number} offset
+ * @param {number} boxSize
+ * @param {number} cells
+ */
+function toCell(offset, boxSize, cells) {
+  return Math.min(cells - 1, Math.max(0, Math.floor((offset * cells) / boxSize)))
+}
+
 /** @param {HTMLElement} container */
 function setupHistogram(container) {
   const margin = { top: 8, right: 12, bottom: 28, left: 36 }
@@ -140,8 +150,6 @@ export const SandpileCanvas = {
       const rect = canvas.getBoundingClientRect()
       const width = Math.max(1, Math.floor(rect.width) || canvas.clientWidth || 512)
       const height = Math.max(1, Math.floor(rect.height) || canvas.clientHeight || 512)
-      canvas.width = width
-      canvas.height = height
       const ctx = canvas.getContext("2d")
       if (!ctx) throw new Error("SandpileCanvas: no 2D context")
 
@@ -150,9 +158,14 @@ export const SandpileCanvas = {
       if (this._destroyed) return
       sandpile.start(width, height)
 
+      // Petri caps the sim size, so the canvas takes the size it settled on
+      // and CSS stretches it over the box.
+      canvas.width = sandpile.width()
+      canvas.height = sandpile.height()
+
       const initialColors = resolveThemeColors()
       let colorTable = buildColorTable(initialColors.base, initialColors.primary)
-      const image = ctx.createImageData(width, height)
+      const image = ctx.createImageData(sandpile.width(), sandpile.height())
 
       // Avalanche size tracking
       /** @type {Map<number, number>} */
@@ -203,11 +216,12 @@ export const SandpileCanvas = {
       this._width = width
       this._height = height
 
-      // Click-to-drop
+      // Click-to-drop. A click on the far edge maps to one past the last
+      // cell, which petri refuses, so each coordinate is pinned to the grid.
       canvas.addEventListener("click", (/** @type {MouseEvent} */ e) => {
         const r = canvas.getBoundingClientRect()
-        const x = Math.floor((e.clientX - r.left) * (width / r.width))
-        const y = Math.floor((e.clientY - r.top) * (height / r.height))
+        const x = toCell(e.clientX - r.left, r.width, sandpile.width())
+        const y = toCell(e.clientY - r.top, r.height, sandpile.height())
         sandpile.drop(x, y)
       })
 

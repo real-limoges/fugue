@@ -1208,28 +1208,25 @@ defmodule Fugue.Color.Cones do
   def lambda_max, do: @lambda_max
 
   @doc """
-  Returns the peak-normalized response of `cone` (`:l`, `:m`, or `:s`) at
-  wavelength `lambda` (nm). Linearly interpolates between adjacent table
-  entries; clamps outside [#{@lambda_min}, #{@lambda_max}].
+  Returns `{:ok, response}`, the peak-normalized response of `cone` at
+  wavelength `lambda` (nm), interpolated between table entries, or
+  `{:error, :wavelength_out_of_range}` outside #{@lambda_min} to #{@lambda_max} nm.
   """
-  @spec response(cone(), number()) :: float()
-  def response(cone, lambda) when cone in [:l, :m, :s] do
-    table = Map.fetch!(@cones, cone)
+  @spec response(cone(), number()) :: {:ok, float()} | {:error, :wavelength_out_of_range}
+  def response(cone, lambda)
+      when cone in [:l, :m, :s] and is_number(lambda) and lambda >= @lambda_min and
+             lambda <= @lambda_max do
+    {:ok, interpolate(Map.fetch!(@cones, cone), lambda - @lambda_min)}
+  end
 
-    cond do
-      lambda <= @lambda_min ->
-        elem(table, 0)
+  def response(cone, lambda) when cone in [:l, :m, :s] and is_number(lambda) do
+    {:error, :wavelength_out_of_range}
+  end
 
-      lambda >= @lambda_max ->
-        elem(table, tuple_size(table) - 1)
-
-      true ->
-        x = lambda - @lambda_min
-        i = trunc(x)
-        f = x - i
-        a = elem(table, i)
-        b = elem(table, i + 1)
-        a * (1.0 - f) + b * f
-    end
+  # Capping `i` at the last segment lets `lambda_max` read the final entry.
+  defp interpolate(table, x) do
+    i = min(trunc(x), tuple_size(table) - 2)
+    f = x - i
+    elem(table, i) * (1.0 - f) + elem(table, i + 1) * f
   end
 end

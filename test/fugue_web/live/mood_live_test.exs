@@ -180,6 +180,10 @@ defmodule FugueWeb.MoodLiveTest do
         render_hook(view, "gap_selected", %{"start" => start, "length" => length})
       end
 
+      render_hook(view, "gap_selected", %{})
+      render_hook(view, "gap_selected", %{"start" => "2024-01-01"})
+      render_hook(view, "gap_selected", %{"length" => "3"})
+
       assert :sys.get_state(view.pid).socket.assigns.focus == :none
     end
   end

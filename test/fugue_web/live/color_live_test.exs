@@ -27,9 +27,12 @@ defmodule FugueWeb.ColorLiveTest do
     test "ignores a malformed or out-of-range value", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/color")
 
-      for v <- ["abc", "", "600nm", "379", "701", "-5", 600, nil] do
+      for v <- ["abc", "", "600nm", "389", "701", "-5", 600, nil] do
         render_hook(view, "set_lambda", %{"lambda" => v})
       end
+
+      render_hook(view, "set_lambda", %{})
+      render_hook(view, "set_lambda", %{"nm" => "600"})
 
       assert :sys.get_state(view.pid).socket.assigns.lambda == 540.0
     end

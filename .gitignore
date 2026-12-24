@@ -59,6 +59,11 @@ node-compile-cache/
 
 CLAUDE.md
 **/CLAUDE.md
+AGENTS.md
+**/AGENTS.md
+CONTEXT.md
+.claude
+.superpowers
 
 # Local color-chapter scratch data (not loaded at runtime; runtime data is
 # inlined in Fugue.Color.*, see priv/color/CLAUDE.md)

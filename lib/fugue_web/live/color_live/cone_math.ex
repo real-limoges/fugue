@@ -9,7 +9,9 @@ defmodule FugueWeb.ColorLive.ConeMath do
 
   # ----- Cone plot -----
 
-  @lambda_min 380.0
+  # Starts at the cones table's first entry, so every plotted wavelength has a
+  # response even after its cone's shift.
+  @lambda_min 390.0
   @lambda_max 700.0
   @plot_x_left 60
   @plot_x_right 770
@@ -60,17 +62,25 @@ defmodule FugueWeb.ColorLive.ConeMath do
   def cone_label_dx(:m), do: -4
   def cone_label_dx(_), do: 0
 
+  @doc """
+  Response of `cone` at plot wavelength `lambda`, after the cone's shift.
+  Raises `FunctionClauseError` outside the plot range.
+  """
+  @spec cone_response(Cones.cone(), number()) :: float()
+  def cone_response(cone, lambda) when lambda >= @lambda_min and lambda <= @lambda_max do
+    {:ok, response} = Cones.response(cone, lambda - @cone_shift[cone])
+    response
+  end
+
   @doc "SVG `points` for one cone's response curve, sampled every 2 nm."
   @spec cone_curve_points(Cones.cone()) :: String.t()
   def cone_curve_points(cone) do
-    shift = @cone_shift[cone]
-
     @lambda_min
     |> Stream.iterate(&(&1 + 2.0))
     |> Stream.take_while(&(&1 <= @lambda_max))
     |> Enum.map_join(" ", fn lambda ->
       x = Float.round(cone_x_of(lambda), 2)
-      y = Float.round(cone_y_of(Cones.response(cone, lambda - shift)), 2)
+      y = Float.round(cone_y_of(cone_response(cone, lambda)), 2)
       "#{x},#{y}"
     end)
   end
